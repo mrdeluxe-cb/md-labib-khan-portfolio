@@ -1,0 +1,421 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-primary: #faf6f6;
+  --bg-secondary: #f2e8ea;
+  --bg-surface: rgba(255, 255, 255, 0.88);
+  --border-crimson: rgba(101, 0, 13, 0.2);
+  --text-primary: #140508;
+  --text-muted: #523b40;
+  --accent-red: #dc0000;
+  --accent-scarlet: #b80015;
+  --spot-x: 50vw;
+  --spot-y: 35vh;
+  --font-display: 'Archivo', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+.dark {
+  --bg-primary: #080204;
+  --bg-secondary: #100307;
+  --bg-surface: rgba(16, 3, 7, 0.82);
+  --border-crimson: rgba(220, 0, 0, 0.28);
+  --text-primary: #f5f5f5;
+  --text-muted: #a1a1aa;
+  --accent-red: #dc0000;
+  --accent-scarlet: #ff2020;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Red Dominant Animated Grid */
+@keyframes grid-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(48px, 48px, 0);
+  }
+}
+
+.cyber-grid-layer {
+  background-image:
+    linear-gradient(to right, rgba(220, 0, 0, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(220, 0, 0, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: grid-drift 18s linear infinite;
+  will-change: transform;
+}
+
+html:not(.dark) .cyber-grid-layer {
+  background-image:
+    linear-gradient(to right, rgba(101, 0, 13, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(101, 0, 13, 0.07) 1px, transparent 1px);
+}
+
+/* Crimson Light Streaks */
+@keyframes crimson-streak {
+  0% {
+    transform: translate3d(-30%, -10%, 0) rotate(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.42;
+  }
+  80% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate3d(130%, 20%, 0) rotate(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-crimson-streak {
+  animation: crimson-streak 14s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-crimson-streak-delayed {
+  animation: crimson-streak 19s cubic-bezier(0.25, 0.1, 0.25, 1) 6s infinite;
+  will-change: transform, opacity;
+}
+
+/* Scanline Sweep */
+@keyframes scanline-sweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+.animate-scanline-sweep {
+  animation: scanline-sweep 9s linear infinite;
+  will-change: transform;
+}
+
+/* Section Horizontal Red Scanner */
+@keyframes section-scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+.animate-section-scan {
+  animation: section-scan 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+/* Terminal Cursor */
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 0.9s steps(1, end) infinite;
+}
+
+/* Controlled Text Glitch & RGB Channel Separation */
+@keyframes text-glitch-burst {
+  0% {
+    transform: translate3d(0, 0, 0);
+    text-shadow: 2px 0 #ff2020, -2px 0 #ffffff;
+  }
+  25% {
+    transform: translate3d(-2px, 1px, 0) skewX(-3deg);
+    text-shadow: -3px 0 #ff3b3b, 3px 0 #450009;
+  }
+  50% {
+    transform: translate3d(2px, -1px, 0) skewX(2deg);
+    text-shadow: 3px 0 #ff2020, -2px 0 #f5f5f5;
+  }
+  75% {
+    transform: translate3d(-1px, 0, 0);
+    text-shadow: -2px 0 #dc0000, 2px 0 #ff3b3b;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    text-shadow: none;
+  }
+}
+
+.animate-glitch-burst {
+  animation: text-glitch-burst 260ms steps(2, end);
+}
+
+/* Sudden Subtle Profile Micro-Glitch */
+@keyframes profile-micro-glitch {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    filter: none;
+  }
+  20% {
+    transform: translate3d(-2px, 0, 0);
+    filter: drop-shadow(2px 0 rgba(255, 32, 32, 0.45)) drop-shadow(-2px 0 rgba(245, 245, 245, 0.25));
+  }
+  45% {
+    transform: translate3d(2px, -1px, 0) skewX(-1deg);
+    filter: drop-shadow(-2px 0 rgba(220, 0, 0, 0.5)) drop-shadow(2px 0 rgba(245, 245, 245, 0.2));
+  }
+  70% {
+    transform: translate3d(-1px, 1px, 0);
+    filter: drop-shadow(1px 0 rgba(255, 59, 59, 0.4));
+  }
+}
+
+@keyframes profile-scan-tear {
+  0%, 100% {
+    opacity: 0;
+    transform: translateY(15%);
+  }
+  20% {
+    opacity: 0.7;
+    transform: translateY(28%);
+  }
+  55% {
+    opacity: 0.5;
+    transform: translateY(68%);
+  }
+  85% {
+    opacity: 0.3;
+    transform: translateY(44%);
+  }
+}
+
+.animate-profile-glitch {
+  animation: profile-micro-glitch 280ms steps(2, end);
+}
+
+.animate-profile-tear {
+  animation: profile-scan-tear 280ms steps(2, end);
+}
+
+/* Signature YOU ARE HACKED! Sleek Crimson Glitch Animations */
+@keyframes hacked-rgb-shift {
+  0%, 100% {
+    text-shadow: -2px 0 rgba(255, 32, 32, 0.85), 2px 0 rgba(245, 245, 245, 0.45), 0 0 24px rgba(220, 0, 0, 0.55);
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    text-shadow: -4px 0 rgba(255, 59, 59, 0.9), 3px 0 rgba(245, 245, 245, 0.6);
+    transform: translate3d(1px, 0, 0);
+  }
+  45% {
+    text-shadow: 3px 0 rgba(220, 0, 0, 0.9), -3px 0 rgba(245, 245, 245, 0.5);
+    transform: translate3d(-1px, 0, 0) skewX(-2deg);
+  }
+  70% {
+    text-shadow: -3px 0 rgba(255, 32, 32, 0.85), 2px 0 rgba(245, 245, 245, 0.4);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hacked-slice-tear {
+  0%, 100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    clip-path: inset(18% 0 64% 0);
+    transform: translate3d(-4px, 0, 0);
+  }
+  50% {
+    clip-path: inset(56% 0 20% 0);
+    transform: translate3d(4px, 0, 0);
+  }
+  75% {
+    clip-path: inset(32% 0 46% 0);
+    transform: translate3d(-2px, 0, 0);
+  }
+}
+
+@keyframes hacked-flicker {
+  0%, 38%, 42%, 82%, 86%, 100% {
+    opacity: 1;
+  }
+  40%, 84% {
+    opacity: 0.78;
+  }
+}
+
+@keyframes hacked-timer-drain {
+  0% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+.animate-hacked-rgb {
+  animation: hacked-rgb-shift 360ms steps(2, end) infinite;
+}
+
+.animate-hacked-slice {
+  animation: hacked-slice-tear 420ms steps(2, end) infinite;
+}
+
+.animate-hacked-flicker {
+  animation: hacked-flicker 2.2s linear infinite;
+}
+
+.animate-hacked-timer {
+  transform-origin: left center;
+  animation: hacked-timer-drain 3.5s linear forwards;
+}
+
+/* Mouse Scroll Wheel Indicator */
+@keyframes scroll-wheel-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(10px);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-dot {
+  animation: scroll-wheel-dot 1.8s ease-in-out infinite;
+}
+
+/* Animated Crimson Glowing Border */
+@keyframes border-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(220, 0, 0, 0.28), 0 0 22px rgba(220, 0, 0, 0.14);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(255, 59, 59, 0.62), 0 0 34px rgba(220, 0, 0, 0.34);
+  }
+}
+
+.crimson-glow-border {
+  animation: border-pulse 4s ease-in-out infinite;
+}
+
+/* Subtle Digital Noise Texture */
+.noise-overlay {
+  background-image: radial-gradient(rgba(255, 59, 59, 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Scanline Texture */
+.scanlines-bg {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(220, 0, 0, 0.045) 3px,
+    rgba(220, 0, 0, 0.045) 4px
+  );
+}
+
+/* Desktop Mouse Spotlight */
+.crimson-spotlight {
+  background: radial-gradient(
+    620px circle at var(--spot-x) var(--spot-y),
+    rgba(220, 0, 0, 0.18),
+    rgba(101, 0, 13, 0.11) 35%,
+    transparent 70%
+  );
+}
+
+html:not(.dark) .crimson-spotlight {
+  background: radial-gradient(
+    540px circle at var(--spot-x) var(--spot-y),
+    rgba(220, 0, 0, 0.08),
+    rgba(101, 0, 13, 0.04) 40%,
+    transparent 70%
+  );
+}
+
+/* Marquee Ticker */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 26s linear infinite;
+  will-change: transform;
+}
+
+/* Crimson Outlined Display Typography */
+.text-crimson-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 59, 59, 0.72);
+}
+
+html:not(.dark) .text-crimson-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(184, 0, 21, 0.65);
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  .cyber-grid-layer,
+  .animate-crimson-streak,
+  .animate-crimson-streak-delayed,
+  .animate-scanline-sweep,
+  .animate-section-scan,
+  .animate-hacked-rgb,
+  .animate-hacked-slice,
+  .animate-hacked-flicker,
+  .animate-hacked-timer,
+  .animate-scroll-dot,
+  .crimson-glow-border,
+  .animate-glitch-burst,
+  .animate-profile-glitch,
+  .animate-profile-tear,
+  .animate-marquee {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
