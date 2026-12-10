@@ -408,44 +408,6 @@ export function HeroSection({ reducedMotion, loaderDone, isDark }: HeroSectionPr
                 RING-0<span className="hidden sm:inline"> · ACTIVE</span>
               </div>
 
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                onChange={handlePhotoSelect}
-                aria-label="Upload profile picture"
-                className="sr-only"
-              />
-
-              {/* Subtle framing & swap controls in bottom-right corner so face stays unobstructed */}
-              <div className="absolute right-2.5 bottom-2.5 flex items-center gap-1.5 opacity-80 transition-opacity hover:opacity-100">
-                <button
-                  type="button"
-                  onClick={handleToggleFit}
-                  aria-label="Toggle photo framing"
-                  className="inline-flex h-7 items-center rounded-lg border border-[#FF3B3B]/55 bg-[#080204]/80 px-2 font-mono text-[10px] font-medium text-[#F5F5F5] backdrop-blur-md transition-colors hover:bg-[#DC0000] focus-visible:outline-2 focus-visible:outline-[#FF3B3B]"
-                >
-                  {photoFit === 'cover' ? 'Full' : 'Fill'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  aria-label="Set custom profile photo"
-                  className="inline-flex h-7 items-center gap-1 rounded-lg border border-[#FF3B3B]/55 bg-[#080204]/80 px-2 font-mono text-[10px] font-medium text-[#F5F5F5] backdrop-blur-md transition-colors hover:bg-[#DC0000] focus-visible:outline-2 focus-visible:outline-[#FF3B3B]"
-                >
-                  <Camera className="h-3 w-3" />
-                  <span>Change</span>
-                </button>
-                {isCustomPhoto && (
-                  <button
-                    type="button"
-                    onClick={handleResetPhoto}
-                    aria-label="Reset profile photo"
-                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#FF3B3B]/50 bg-[#080204]/80 text-[#F5F5F5] backdrop-blur-md transition-colors hover:bg-[#DC0000]"
-                  >
-                    <RotateCcw className="h-3 w-3" />
-                  </button>
-                )}
               </div>
             </div>
 
