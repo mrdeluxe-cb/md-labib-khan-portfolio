@@ -417,7 +417,6 @@ export function HeroSection({ reducedMotion, loaderDone, isDark }: HeroSectionPr
             </div>
           </div>
         </div>
-      </div>
 
       {/* Key Metadata Strip */}
       <div className="mt-10 grid grid-cols-2 gap-4 border-y border-[#DC0000]/25 py-5 sm:grid-cols-4">
